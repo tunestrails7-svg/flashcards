@@ -24,6 +24,7 @@ const CategorySelectionPage: React.FC<CategorySelectionPageProps> = ({ mode }) =
           ))}
         </ul>
       </nav>
+      <Link to="/" className={styles.backToHomeButton}>Back to Home</Link>
     </div>
   );
 };

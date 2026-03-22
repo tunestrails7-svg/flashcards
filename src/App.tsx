@@ -14,7 +14,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/study" element={<CategorySelectionPage mode="study" />} />
         <Route path="/quiz" element={<QuizPage />} />
-        <Route path="/study/:category" element={<StudyPage />} />
+        <Route path="/study/:category" element={<StudyPage mode="study" />} />
+        <Route path="/redo/:category" element={<StudyPage mode="redo" />} />
         <Route path="/stats" element={<StatsPage />} />
       </Routes>
     </Router>

@@ -57,3 +57,67 @@
 .buttonContainer button:last-child:hover {
   background-color: #c82333;
 }
+
+.redoButton, .homeButton {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: white;
+  display: inline-block;
+}
+
+.redoButton {
+  background-color: #ffc107; /* Amber for Redo */
+}
+
+.redoButton:hover {
+  background-color: #e0a800;
+}
+
+.homeButton {
+  background-color: #17a2b8; /* Cyan for Home */
+  margin-left: 20px; /* Space between redo and home button */
+}
+
+.homeButton:hover {
+  background-color: #138496;
+}
+
+.resetRedoButton {
+  background-color: #6c757d; /* Grey for Reset */
+  margin-left: 20px;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resetRedoButton:hover {
+  background-color: #5a6268;
+}
+
+.backToCategoriesButton {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: white;
+  display: inline-block;
+  background-color: #6610f2; /* Indigo for Back to Categories */
+}
+
+.backToCategoriesButton:hover {
+  background-color: #520dc2;
+}
