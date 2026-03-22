@@ -33,7 +33,7 @@ const StudyPage: React.FC<StudyPageProps> = ({ mode }) => {
       setSessionEnded(false);
       setIsFlipped(false);
     }
-  }, [category, mode, incorrectCards]);
+  }, [category, mode]); // Removed incorrectCards from dependencies
 
   useEffect(() => {
     localStorage.setItem('incorrectCards', JSON.stringify(incorrectCards));
@@ -46,12 +46,12 @@ const StudyPage: React.FC<StudyPageProps> = ({ mode }) => {
   const handleAnswer = (isCorrect: boolean) => {
     if (!isCorrect) {
       // Only add to incorrectCards if it's not already there (to prevent duplicates during redo)
-      if (!incorrectCards.some(card => card.spanish === currentCard.spanish && card.english === currentCard.english)) {
+      if (currentCard && !incorrectCards.some(card => card.spanish === currentCard.spanish && card.english === currentCard.english)) {
         setIncorrectCards(prev => [...prev, currentCard]);
       }
     } else {
       // If a card is answered correctly in redo mode, remove it from incorrectCards
-      if (mode === "redo") {
+      if (mode === "redo" && currentCard) {
         setIncorrectCards(prev => prev.filter(card => !(card.spanish === currentCard.spanish && card.english === currentCard.english)));
       }
     }
@@ -73,8 +73,19 @@ const StudyPage: React.FC<StudyPageProps> = ({ mode }) => {
     return (
       <div className={styles.studyPageContainer}>
         <h1>Study Session Ended for {category?.charAt(0).toUpperCase() + category?.slice(1)} ({mode === "redo" ? "Redo Mode" : "Study Mode"})</h1>
-        <p>Session Ended! (Debug)</p>
-        <Link to="/" style={{ color: 'white', backgroundColor: 'purple', padding: '10px', marginTop: '20px', display: 'block' }}>Back to Home</Link>
+        {incorrectCards.length > 0 && mode !== "redo" && (
+          <p>You got {incorrectCards.length} cards wrong in this session.</p>
+        )}
+        {incorrectCards.length > 0 && (
+          <Link to={`/redo/${category}`} className={styles.redoButton}>Redo Wrong Cards</Link>
+        )}
+        {mode === "redo" && incorrectCards.filter(card => card.category === category).length === 0 && (
+          <p>All incorrect cards in this category have been mastered! Great job!</p>
+        )}
+        <Link to="/" className={styles.homeButton}>Back to Home</Link>
+        {mode === "redo" && (
+          <button onClick={() => setIncorrectCards([])} className={styles.resetRedoButton}>Reset All Wrong Cards</button>
+        )}
       </div>
     );
   }
