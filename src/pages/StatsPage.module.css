@@ -1,0 +1,40 @@
+.statsPageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #282c34;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  padding: 20px;
+  text-align: center;
+}
+
+.statsPageContainer h1 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  color: #61dafb;
+}
+
+.statsPageContainer p {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.statsPageContainer h2 {
+  font-size: 1.8em;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: #61dafb;
+}
+
+.statsPageContainer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.statsPageContainer li {
+  font-size: 1.1em;
+  margin-bottom: 8px;
+}

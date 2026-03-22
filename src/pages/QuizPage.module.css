@@ -1,0 +1,22 @@
+.quizPageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #282c34;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  padding: 20px;
+  text-align: center;
+}
+
+.quizPageContainer h1 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  color: #61dafb;
+}
+
+.quizPageContainer p {
+  font-size: 1.2em;
+}

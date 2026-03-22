@@ -1,0 +1,62 @@
+.homePageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #282c34;
+  color: white;
+  font-family: 'Arial', sans-serif;
+}
+
+.homePageContainer h1 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #61dafb;
+}
+
+.homePageContainer nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.homePageContainer nav li:nth-child(1) a {
+  background-color: #dc3545; /* Red for Study Mode */
+}
+
+.homePageContainer nav li:nth-child(1) a:hover {
+  background-color: #c82333;
+}
+
+.homePageContainer nav li:nth-child(2) a {
+  background-color: #28a745; /* Green for Quiz Mode */
+}
+
+.homePageContainer nav li:nth-child(2) a:hover {
+  background-color: #218838;
+}
+
+.homePageContainer nav li:nth-child(3) a {
+  background-color: #007bff; /* Blue for Stats Page */
+}
+
+.homePageContainer nav li:nth-child(3) a:hover {
+  background-color: #0069d9;
+}
+
+.homePageContainer nav li a {
+  text-decoration: none;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.2em;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: block;
+}
+
+.homePageContainer nav li a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,59 @@
+.studyPageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #282c34;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  padding: 20px;
+}
+
+.studyPageContainer h1 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  color: #61dafb;
+}
+
+.flashcardWrapper {
+  margin-bottom: 30px;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.buttonContainer button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.buttonContainer button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.buttonContainer button:first-child {
+  background-color: #28a745; /* Green for Right */
+  color: white;
+}
+
+.buttonContainer button:first-child:hover {
+  background-color: #218838;
+}
+
+.buttonContainer button:last-child {
+  background-color: #dc3545; /* Red for Wrong */
+  color: white;
+}
+
+.buttonContainer button:last-child:hover {
+  background-color: #c82333;
+}

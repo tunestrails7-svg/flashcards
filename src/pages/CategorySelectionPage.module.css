@@ -1,0 +1,42 @@
+.categorySelectionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #282c34;
+  color: white;
+  font-family: 'Arial', sans-serif;
+}
+
+.categorySelectionContainer h1 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #61dafb;
+}
+
+.categorySelectionContainer nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.categorySelectionContainer nav li a {
+  text-decoration: none;
+  color: white;
+  background-color: #444;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.2em;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: block;
+  text-align: center;
+}
+
+.categorySelectionContainer nav li a:hover {
+  background-color: #61dafb;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
