@@ -46,6 +46,7 @@ const StudyPage: React.FC<StudyPageProps> = ({ mode }) => {
       // If it's the last card, end the session.
       setSessionEnded(true);
     }
+  };
 
   const currentCard = filteredCards[currentCardIndex];
 
