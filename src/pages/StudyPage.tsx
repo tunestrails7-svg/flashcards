@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { type Flashcard, flashcards as allFlashcards } from '../data/flashcards';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { flashcards as allFlashcards } from '../data/flashcards';
 import FlashcardComponent from '../components/Flashcard';
+import SessionEndedMessage from '../components/SessionEndedMessage'; // Import the new component
+import useFlashcardSession from '../hooks/useFlashcardSession'; // Import the new session hook
+import { isCardInList, removeCardFromList } from '../utils/cardUtils'; // Import card utility functions
 import styles from './StudyPage.module.css';
 
 interface StudyPageProps {
@@ -9,59 +12,40 @@ interface StudyPageProps {
 }
 
 const StudyPage: React.FC<StudyPageProps> = ({ mode }) => {
-  const { category } = useParams<{ category: string }>();
-  const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [filteredCards, setFilteredCards] = useState<Flashcard[]>([]);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [incorrectCards, setIncorrectCards] = useState<Flashcard[]>(() => {
-    const storedIncorrect = localStorage.getItem('incorrectCards');
-    return storedIncorrect ? JSON.parse(storedIncorrect) : [];
-  });
-  const [sessionEnded, setSessionEnded] = useState(false);
-
-  useEffect(() => {
-    if (category) {
-      let cardsToStudy: Flashcard[] = [];
-      if (mode === "study") {
-        cardsToStudy = allFlashcards.filter(card => card.category === category);
-      } else if (mode === "redo") {
-        // Filter incorrect cards for the current category
-        cardsToStudy = incorrectCards.filter(card => card.category === category);
-      }
-      setFilteredCards(cardsToStudy);
-      setCurrentCardIndex(0); // Reset for new session
-      setSessionEnded(false);
-      setIsFlipped(false);
-    }
-  }, [category, mode]); // Removed incorrectCards from dependencies
-
-  useEffect(() => {
-    localStorage.setItem('incorrectCards', JSON.stringify(incorrectCards));
-  }, [incorrectCards]);
-
-  const handleCardFlip = () => {
-    setIsFlipped(!isFlipped);
-  };
+  const {
+    category,
+    currentCardIndex,
+    setCurrentCardIndex,
+    filteredCards,
+    isFlipped,
+    setIsFlipped,
+    sessionEnded,
+    setSessionEnded,
+    incorrectCards,
+    setIncorrectCards,
+    handleCardFlip,
+  } = useFlashcardSession({ mode });
 
   const handleAnswer = (isCorrect: boolean) => {
+    // If the user answered incorrectly, add the current card to the list of incorrect cards.
     if (!isCorrect) {
-      // Only add to incorrectCards if it's not already there (to prevent duplicates during redo)
-      if (currentCard && !incorrectCards.some(card => card.spanish === currentCard.spanish && card.english === currentCard.english)) {
+      // Prevent adding duplicate cards to the incorrect pile during redo sessions.
+      if (currentCard && !isCardInList(currentCard, incorrectCards)) {
         setIncorrectCards(prev => [...prev, currentCard]);
       }
     } else {
-      // If a card is answered correctly in redo mode, remove it from incorrectCards
+      // If the user answered correctly in redo mode, remove the card from incorrect cards.
       if (mode === "redo" && currentCard) {
-        setIncorrectCards(prev => prev.filter(card => !(card.spanish === currentCard.spanish && card.english === currentCard.english)));
+        setIncorrectCards(prev => removeCardFromList(currentCard, prev));
       }
     }
-    setIsFlipped(false); // Flip back to Spanish side for the next card
+    setIsFlipped(false); // Flip the card back to Spanish side for the next card.
     if (currentCardIndex < filteredCards.length - 1) {
       setCurrentCardIndex(currentCardIndex + 1);
     } else {
-      setSessionEnded(true); // End the session
+      // If it's the last card, end the session.
+      setSessionEnded(true);
     }
-  };
 
   const currentCard = filteredCards[currentCardIndex];
 
@@ -71,22 +55,12 @@ const StudyPage: React.FC<StudyPageProps> = ({ mode }) => {
 
   if (sessionEnded) {
     return (
-      <div className={styles.studyPageContainer}>
-        <h1>Study Session Ended for {category?.charAt(0).toUpperCase() + category?.slice(1)} ({mode === "redo" ? "Redo Mode" : "Study Mode"})</h1>
-        {incorrectCards.length > 0 && mode !== "redo" && (
-          <p>You got {incorrectCards.length} cards wrong in this session.</p>
-        )}
-        {incorrectCards.length > 0 && (
-          <Link to={`/redo/${category}`} className={styles.redoButton}>Redo Wrong Cards</Link>
-        )}
-        {mode === "redo" && incorrectCards.filter(card => card.category === category).length === 0 && (
-          <p>All incorrect cards in this category have been mastered! Great job!</p>
-        )}
-        <Link to="/" className={styles.homeButton}>Back to Home</Link>
-        {mode === "redo" && (
-          <button onClick={() => setIncorrectCards([])} className={styles.resetRedoButton}>Reset All Wrong Cards</button>
-        )}
-      </div>
+      <SessionEndedMessage
+        category={category}
+        mode={mode}
+        incorrectCards={incorrectCards}
+        onResetRedo={() => setIncorrectCards([])}
+      />
     );
   }
 
